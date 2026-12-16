@@ -398,111 +398,7 @@
       padding: 60px 0 52px;
     }
 
-    /* Interactive IK robot arm panel */
-    .rig {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      min-height: 460px;
-      height: 100%;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-    }
-
-    .rig-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 20px 14px;
-      border-bottom: 1px solid var(--line);
-      font: 500 .72rem/1 var(--mono);
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .rig-head b {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    .rig-canvas {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .hero-arm {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: pan-y;
-    }
-
-    .news-wide {
-      margin-top: 44px;
-    }
-
-    .news.news-wide ol {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .news.news-wide li {
-      grid-template-columns: 1fr;
-      align-content: start;
-      gap: 6px;
-      padding: 18px 20px 14px;
-      border-top: 0;
-      border-left: 1px solid var(--line);
-    }
-
-    .news.news-wide li:first-child {
-      border-left: 0;
-      padding-left: 0;
-    }
-
-    @media (max-width: 960px) {
-      .news.news-wide ol {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .news.news-wide li:nth-child(odd) {
-        border-left: 0;
-        padding-left: 0;
-      }
-
-      .news.news-wide li:nth-child(n+3) {
-        border-top: 1px solid var(--line);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .news.news-wide ol {
-        grid-template-columns: 1fr;
-      }
-
-      .news.news-wide li {
-        border-left: 0;
-        padding-left: 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .news.news-wide li:first-child {
-        border-top: 0;
-      }
-
-      .rig {
-        min-height: 380px;
-      }
-    }
-
+    /* Terminal-style caret after the name */
     .caret {
       display: inline-block;
       width: .5em;
@@ -528,7 +424,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
       gap: 52px;
-      align-items: stretch;
+      align-items: center;
     }
 
     .eyebrow {
@@ -598,7 +494,6 @@
 
     /* Registration marks on panel corners */
     .news::before,
-    .rig::before,
     .spec::before {
       --c: var(--accent);
       --l: 12px;
@@ -1604,7 +1499,7 @@
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">Robotic Manipulation · Physical AI</p>
-          <h1>Satyajit S<span class="caret" aria-hidden="true"></span></h1>
+          <h1 aria-label="Satyajit S"><span data-scramble>Satyajit S</span><span class="caret" aria-hidden="true"></span></h1>
           <p class="affil">B.Tech Computer Science, IIITDM Kancheepuram</p>
 
           <div class="bio">
@@ -1636,40 +1531,34 @@
           </div>
         </div>
 
-        <div class="rig" aria-hidden="true">
-          <div class="rig-head"><b><span class="live"></span>IK demo</b><span class="rig-hint">Move your cursor</span></div>
-          <div class="rig-canvas"><canvas class="hero-arm"></canvas></div>
-        </div>
-      </div>
-      <div class="wrap">
-      <aside class="news news-wide" aria-labelledby="news-title">
-        <div class="news-head">
-          <h2 id="news-title"><span class="live" aria-hidden="true"></span>Latest</h2>
-          <a href="#projects">All projects →</a>
-        </div>
-        <ol>
-          <li>
-            <time datetime="2026-10">Oct 2026</time>
-            <p>Started an <a href="#qa-tester"><strong>RL-based QA tester for games</strong></a>: PPO with
-              curiosity and Go-Explore, finding injected defects in ViZDoom levels.</p>
-          </li>
-          <li>
-            <time datetime="2026-10">Oct 2026</time>
-            <p>Completed <a href="#td3"><strong>TD3 AutoNav</strong></a>, a reinforcement learning policy for
-              LiDAR-based navigation that transfers to unseen mazes without retraining.</p>
-          </li>
-          <li>
-            <time datetime="2026-07">Jul 2026</time>
-            <p>Finished my <a href="#vla"><strong>research internship at e-Yantra, IIT Bombay</strong></a>,
-              benchmarking ACT, SmolVLA, π0 and GR00T on bimanual SO-101 arms.</p>
-          </li>
-          <li>
-            <time datetime="2026-05">May 2026</time>
-            <p>Placed <a href="#holonomic"><strong>top 20 of 300+ teams</strong></a> in the e-Yantra Robotics
-              Competition with our autonomous holonomic robot.</p>
-          </li>
-        </ol>
-      </aside>
+        <aside class="news" aria-labelledby="news-title">
+          <div class="news-head">
+            <h2 id="news-title"><span class="live" aria-hidden="true"></span>Latest</h2>
+            <a href="#projects">All projects →</a>
+          </div>
+          <ol>
+            <li>
+              <time datetime="2026-10">Oct 2026</time>
+              <p>Started an <a href="#qa-tester"><strong>RL-based QA tester for games</strong></a>: PPO with
+                curiosity and Go-Explore, finding injected defects in ViZDoom levels.</p>
+            </li>
+            <li>
+              <time datetime="2026-10">Oct 2026</time>
+              <p>Completed <a href="#td3"><strong>TD3 AutoNav</strong></a>, a reinforcement learning policy for
+                LiDAR-based navigation that transfers to unseen mazes without retraining.</p>
+            </li>
+            <li>
+              <time datetime="2026-07">Jul 2026</time>
+              <p>Finished my <a href="#vla"><strong>research internship at e-Yantra, IIT Bombay</strong></a>,
+                benchmarking ACT, SmolVLA, π0 and GR00T on bimanual SO-101 arms.</p>
+            </li>
+            <li>
+              <time datetime="2026-05">May 2026</time>
+              <p>Placed <a href="#holonomic"><strong>top 20 of 300+ teams</strong></a> in the e-Yantra Robotics
+                Competition with our autonomous holonomic robot.</p>
+            </li>
+          </ol>
+        </aside>
       </div>
     </section>
 
@@ -2132,180 +2021,52 @@
 
       $('#year').textContent = new Date().getFullYear();
 
-      /* Planar 3-link arm behind the intro. FABRIK inverse kinematics drives the
-         end-effector to the cursor; when idle it traces a path on its own. */
-      (() => {
-        const cv = $('.hero-arm'), hero = $('.hero'), box = cv && cv.parentElement;
-        const ctx = cv && cv.getContext && cv.getContext('2d');
-        if (!ctx) return;
-        const INK = a => 'rgba(242,242,242,' + a + ')';
-        let W = 0, H = 0, base = { x: 0, y: 0 }, L = [0, 0, 0], reach = 0, w = 14;
-        let joints = [], tgt = { x: 0, y: 0 }, aim = { x: 0, y: 0 }, vel = { x: 0, y: 0 };
-        let pointer = null, lastMove = -1e9, raf = 0, visible = true, grip = 0;
-        const trail = [];
-        const t0 = performance.now();
-
-        const size = () => {
-          const rect = box.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          W = rect.width; H = rect.height;
-          cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          base = { x: W * .5, y: H - 30 };
-          reach = Math.min(H * .86, W * .78);
-          L = [reach * .42, reach * .36, reach * .22];
-          w = Math.max(10, Math.min(18, reach * .028));
-          joints = [{ ...base }];
-          let a = -Math.PI * .62;
-          [-Math.PI * .62, .9, .6].forEach((d, i) => {
-            a = i ? a + d : d;
-            const p = joints[i];
-            joints.push({ x: p.x + Math.cos(a) * L[i], y: p.y + Math.sin(a) * L[i] });
-          });
-          tgt = { ...joints[3] }; aim = { ...tgt };
-          trail.length = 0;
-        };
-
-        const norm = (dx, dy) => { const d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; };
-        const solve = goal => {
-          const J = joints;
-          J[0] = { ...base };
-          const total = L[0] + L[1] + L[2];
-          if (Math.hypot(goal.x - base.x, goal.y - base.y) >= total) {
-            for (let i = 0; i < 3; i++) {
-              const [ux, uy] = norm(goal.x - J[i].x, goal.y - J[i].y);
-              J[i + 1] = { x: J[i].x + ux * L[i], y: J[i].y + uy * L[i] };
-            }
-            return;
+      /* Text "decode": letters cycle through random glyphs and settle left to right.
+         Monospace keeps every width fixed, so nothing shifts while it runs. */
+      const GLYPHS = '#%&*+=-/\\<>[]{}?!01';
+      const scramble = (node, dur = 700) => {
+        if (RM || node._busy) return;
+        const text = node.textContent;
+        node._busy = true;
+        const start = performance.now();
+        const at = [...text].map((_, i) => (i / Math.max(1, text.length - 1)) * .65 + Math.random() * .3);
+        let lastPaint = 0;
+        const step = now => {
+          const p = (now - start) / dur;
+          if (p >= 1) { node.textContent = text; node._busy = false; return; }
+          if (now - lastPaint > 45) {
+            lastPaint = now;
+            node.textContent = [...text].map((c, i) => c === ' ' || p >= at[i] ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('');
           }
-          for (let it = 0; it < 10; it++) {
-            J[3] = { ...goal };
-            for (let i = 2; i >= 0; i--) {
-              const [ux, uy] = norm(J[i].x - J[i + 1].x, J[i].y - J[i + 1].y);
-              J[i] = { x: J[i + 1].x + ux * L[i], y: J[i + 1].y + uy * L[i] };
-            }
-            J[0] = { ...base };
-            for (let i = 0; i < 3; i++) {
-              const [ux, uy] = norm(J[i + 1].x - J[i].x, J[i + 1].y - J[i].y);
-              J[i + 1] = { x: J[i].x + ux * L[i], y: J[i].y + uy * L[i] };
-            }
-            if (Math.hypot(J[3].x - goal.x, J[3].y - goal.y) < .5) break;
-          }
+          requestAnimationFrame(step);
         };
+        requestAnimationFrame(step);
+      };
+      const lastText = el => [...el.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim());
 
-        const capsule = (a, b, r) => {
-          const ang = Math.atan2(b.y - a.y, b.x - a.x);
-          ctx.beginPath();
-          ctx.arc(a.x, a.y, r, ang + Math.PI / 2, ang + Math.PI * 1.5);
-          ctx.arc(b.x, b.y, r, ang - Math.PI / 2, ang + Math.PI / 2);
-          ctx.closePath();
-          ctx.fillStyle = '#000'; ctx.fill();
-          ctx.strokeStyle = INK(.78); ctx.lineWidth = 1.3; ctx.stroke();
-          // centre line, like a drawing
-          ctx.save(); ctx.setLineDash([2, 5]); ctx.strokeStyle = INK(.25);
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.restore();
-        };
-        const joint = (p, r) => {
-          ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-          ctx.fillStyle = '#000'; ctx.fill(); ctx.strokeStyle = INK(.85); ctx.lineWidth = 1.3; ctx.stroke();
-          ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fillStyle = INK(.7); ctx.fill();
-        };
-        const deg = r => (r * 180 / Math.PI).toFixed(1).padStart(6, ' ');
+      // Name and tagline decode once on load
+      $$('[data-scramble]').forEach(el => scramble(el, 1100));
+      const eyebrow = $('.hero .eyebrow');
+      if (eyebrow) { const t = lastText(eyebrow); if (t) scramble(t, 900); }
 
-        const draw = now => {
-          const t = (now - t0) / 1000;
-          const idle = !pointer || now - lastMove > 2600;
-          if (idle) {
-            aim = { x: W * .5 + W * .3 * Math.sin(t * .42), y: H * .42 + H * .2 * Math.sin(t * .84 + 1) };
-          } else aim = { x: clamp(pointer.x, 18, W - 18), y: clamp(pointer.y, 70, H - 40) };
-          // critically damped follow, so the arm eases instead of snapping
-          const k = 60, c = 2 * Math.sqrt(k), dt = 1 / 60;
-          vel.x += ((aim.x - tgt.x) * k - vel.x * c) * dt; vel.y += ((aim.y - tgt.y) * k - vel.y * c) * dt;
-          tgt.x += vel.x * dt; tgt.y += vel.y * dt;
-          solve(tgt);
-          const ee = joints[3];
-          trail.push({ x: ee.x, y: ee.y }); if (trail.length > 140) trail.shift();
-          const near = Math.hypot(aim.x - ee.x, aim.y - ee.y) < 14;
-          grip += ((near && !idle ? 1 : 0) - grip) * .15;
+      // Section titles decode the first time they scroll into view
+      $$('.sec-title').forEach(h => {
+        const t = lastText(h);
+        if (t) h.setAttribute('aria-label', t.textContent.trim());
+      });
+      if (!RM && 'IntersectionObserver' in window) {
+        const so = new IntersectionObserver(es => es.forEach(e => {
+          if (!e.isIntersecting) return;
+          so.unobserve(e.target);
+          const t = lastText(e.target); if (t) scramble(t, 800);
+        }), { rootMargin: '0px 0px -15% 0px' });
+        $$('.sec-title').forEach(h => so.observe(h));
+      }
 
-          ctx.clearRect(0, 0, W, H);
-          // engineering-paper dot grid
-          ctx.fillStyle = INK(.08);
-          for (let gx = 12; gx < W; gx += 24) for (let gy = 12; gy < H; gy += 24) ctx.fillRect(gx, gy, 1, 1);
-          // floor and base
-          ctx.strokeStyle = INK(.22); ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(base.x - 70, base.y); ctx.lineTo(base.x + 70, base.y); ctx.stroke();
-          for (let x = -66; x <= 62; x += 8) { ctx.beginPath(); ctx.moveTo(base.x + x, base.y + 1); ctx.lineTo(base.x + x + 6, base.y + 7); ctx.stroke(); }
-          ctx.beginPath();
-          ctx.moveTo(base.x - w * 2.2, base.y); ctx.lineTo(base.x - w * 1.2, base.y - w * 1.6);
-          ctx.lineTo(base.x + w * 1.2, base.y - w * 1.6); ctx.lineTo(base.x + w * 2.2, base.y); ctx.closePath();
-          ctx.fillStyle = '#000'; ctx.fill(); ctx.strokeStyle = INK(.75); ctx.stroke();
-          // end-effector trail
-          for (let i = 1; i < trail.length; i++) {
-            ctx.strokeStyle = INK(.38 * i / trail.length);
-            ctx.beginPath(); ctx.moveTo(trail[i - 1].x, trail[i - 1].y); ctx.lineTo(trail[i].x, trail[i].y); ctx.stroke();
-          }
-          // target marker
-          ctx.save(); ctx.strokeStyle = INK(idle ? .18 : .45); ctx.setLineDash([3, 4]);
-          ctx.beginPath(); ctx.arc(aim.x, aim.y, 9, 0, Math.PI * 2); ctx.stroke();
-          if (!near) { ctx.beginPath(); ctx.moveTo(ee.x, ee.y); ctx.lineTo(aim.x, aim.y); ctx.stroke(); }
-          ctx.restore();
-          ctx.strokeStyle = INK(idle ? .18 : .45);
-          ctx.beginPath(); ctx.moveTo(aim.x - 14, aim.y); ctx.lineTo(aim.x - 5, aim.y); ctx.moveTo(aim.x + 5, aim.y); ctx.lineTo(aim.x + 14, aim.y);
-          ctx.moveTo(aim.x, aim.y - 14); ctx.lineTo(aim.x, aim.y - 5); ctx.moveTo(aim.x, aim.y + 5); ctx.lineTo(aim.x, aim.y + 14); ctx.stroke();
-          // links and joints
-          capsule(joints[0], joints[1], w * .62);
-          capsule(joints[1], joints[2], w * .5);
-          capsule(joints[2], joints[3], w * .4);
-          joint(joints[0], w * .7); joint(joints[1], w * .58); joint(joints[2], w * .48);
-          // two-finger gripper that closes when it reaches the target
-          const a3 = Math.atan2(ee.y - joints[2].y, ee.x - joints[2].x);
-          const open = w * (.75 - .45 * grip), fl = w * 1.1;
-          ctx.strokeStyle = INK(.85); ctx.lineWidth = 1.4;
-          [1, -1].forEach(sg => {
-            const nx = Math.cos(a3 + sg * Math.PI / 2) * open, ny = Math.sin(a3 + sg * Math.PI / 2) * open;
-            ctx.beginPath(); ctx.moveTo(ee.x, ee.y); ctx.lineTo(ee.x + nx, ee.y + ny);
-            ctx.lineTo(ee.x + nx + Math.cos(a3) * fl, ee.y + ny + Math.sin(a3) * fl); ctx.stroke();
-          });
-          // joint-angle readout
-          const a1 = Math.atan2(base.y - joints[1].y, joints[1].x - base.x);
-          const a2 = Math.atan2(joints[1].y - joints[2].y, joints[2].x - joints[1].x) - a1;
-          const a3r = Math.atan2(joints[2].y - ee.y, ee.x - joints[2].x) - Math.atan2(joints[1].y - joints[2].y, joints[2].x - joints[1].x);
-          const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
-          ctx.font = "11px 'JetBrains Mono', ui-monospace, monospace"; ctx.fillStyle = INK(.45); ctx.textBaseline = 'top';
-          ctx.fillText('solver  FABRIK · ' + (idle ? 'auto path' : 'tracking'), 18, 16);
-          ctx.fillText('q   [' + deg(wrap(a1)) + '°,' + deg(wrap(a2)) + '°,' + deg(wrap(a3r)) + '° ]', 18, 32);
-          ctx.fillText('ee  (' + String(Math.round(ee.x - base.x)).padStart(4, ' ') + ',' + String(Math.round(base.y - ee.y)).padStart(4, ' ') + ' ) px', 18, 48);
-        };
-
-        const loop = now => {
-          raf = 0;
-          if (!visible || document.hidden) return;
-          draw(now);
-          raf = requestAnimationFrame(loop);
-        };
-        const start = () => { if (!RM && !raf) raf = requestAnimationFrame(loop); };
-
-        const init = () => {
-          size(); draw(performance.now()); start();
-          if ('ResizeObserver' in window) new ResizeObserver(() => { size(); draw(performance.now()); }).observe(box);
-          if ('IntersectionObserver' in window) new IntersectionObserver(es => {
-            visible = es[0].isIntersecting; if (visible) start();
-          }).observe(hero);
-          document.addEventListener('visibilitychange', start);
-          hero.addEventListener('pointermove', e => {
-            const rect = box.getBoundingClientRect();
-            pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top }; lastMove = performance.now();
-          }, { passive: true });
-          hero.addEventListener('pointerdown', e => {
-            const rect = box.getBoundingClientRect();
-            pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top }; lastMove = performance.now();
-          }, { passive: true });
-          hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') lastMove = -1e9; });
-          if (matchMedia('(hover: none)').matches) { const h = $('.rig-hint'); if (h) h.textContent = 'Tap or drag'; }
-        };
-        (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(init);
-      })();
+      // Nav links glitch briefly on hover
+      $$('#links a').forEach(a => a.addEventListener('mouseenter', () => {
+        const t = lastText(a); if (t) scramble(t, 380);
+      }));
 
       /* Header border, reading progress, mobile menu */
       const nav = $('#nav'), links = $('#links'), menuBtn = $('#menu-btn'), progress = $('#progress');
