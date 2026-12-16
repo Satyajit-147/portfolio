@@ -8,8 +8,8 @@
   <meta name="description"
     content="Satyajit S, Computer Science undergraduate at IIITDM Kancheepuram working on robotic manipulation, control and teleoperation, and physical AI: reinforcement learning and vision-language-action models for robot control.">
   <meta name="author" content="Satyajit S">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#07080b">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Satyajit S · Robotics &amp; Physical AI">
@@ -18,19 +18,12 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307080b'/%3E%3Ctext x='32' y='44' font-family='Menlo,Consolas,monospace' font-size='36' font-weight='700' text-anchor='middle' fill='%234fa3ff'%3ES%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000000'/%3E%3Ctext x='32' y='44' font-family='Menlo,Consolas,monospace' font-size='36' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://api.web3forms.com" crossorigin>
 
   <script>
-    // Apply a saved theme before first paint to avoid a flash
     document.documentElement.classList.add('js');
-    try {
-      const t = localStorage.getItem('theme');
-      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-    } catch (e) { }
   </script>
 
   <script type="application/ld+json">
@@ -48,82 +41,42 @@
 
   <style>
     @font-face {
-      font-family: 'Instrument Sans';
-      src: url('fonts/instrument-sans-latin.woff2') format('woff2');
-      font-weight: 400 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'Space Grotesk';
-      src: url('fonts/space-grotesk-latin.woff2') format('woff2');
-      font-weight: 400 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
       font-family: 'JetBrains Mono';
       src: url('fonts/jetbrains-mono-latin.woff2') format('woff2');
-      font-weight: 400 600;
+      font-weight: 400 800;
       font-style: normal;
       font-display: swap;
     }
 
-    /* Dark "blueprint" theme is the default; light is opt-in via the toggle */
+    /* Black-only monochrome theme */
     :root {
       color-scheme: dark;
-      --bg: #07080b;
-      --surface: #0d0f14;
-      --surface-2: #13161d;
-      --text: #eef2f7;
-      --body: #b3bbc6;
-      --muted: #7c8693;
-      --line: #1b1f27;
-      --line-strong: #2b313c;
-      --accent: #4fa3ff;
-      --accent-hover: #7bbaff;
-      --accent-soft: rgba(79, 163, 255, .12);
-      --signal: #5eead4;
-      --on-accent: #04101e;
-      --ok: #5eead4;
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #121212;
+      --text: #f2f2f2;
+      --body: #b4b4b4;
+      --muted: #808080;
+      --line: #1c1c1c;
+      --line-strong: #2e2e2e;
+      --accent: #f2f2f2;
+      --accent-hover: #ffffff;
+      --accent-soft: rgba(255, 255, 255, .07);
+      --signal: #d0d0d0;
+      --on-accent: #000000;
+      --ok: #9ae6b4;
       --err: #f97066;
-      --grid: rgba(150, 180, 230, .028);
-      --grid-major: rgba(150, 180, 230, .05);
-      --dot: rgba(190, 205, 240, .08);
+      --grid: transparent;
+      --grid-major: transparent;
+      --dot: transparent;
       --shadow: none;
-      --shadow-lift: 0 24px 48px -18px rgba(0, 0, 0, .75);
-      --display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-      --sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --shadow-lift: 0 24px 48px -18px rgba(0, 0, 0, .9);
       --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+      --display: var(--mono);
+      --sans: var(--mono);
       --nav-h: 60px;
       --w: 1120px;
       --gutter: 24px;
-    }
-
-    :root[data-theme="light"] {
-      color-scheme: light;
-      --bg: #f5f6f8;
-      --surface: #ffffff;
-      --surface-2: #eef0f4;
-      --text: #0b0e14;
-      --body: #39414d;
-      --muted: #67707d;
-      --line: #dfe3ea;
-      --line-strong: #c6ccd6;
-      --accent: #0f62d6;
-      --accent-hover: #0b4fae;
-      --accent-soft: rgba(15, 98, 214, .09);
-      --signal: #0b7d69;
-      --on-accent: #ffffff;
-      --ok: #1b6b3a;
-      --err: #b42318;
-      --grid: rgba(11, 14, 20, .035);
-      --grid-major: rgba(11, 14, 20, .06);
-      --dot: rgba(11, 14, 20, .08);
-      --shadow: 0 1px 2px rgba(16, 24, 40, .05);
-      --shadow-lift: 0 18px 40px -14px rgba(16, 24, 40, .18);
     }
 
     *,
@@ -155,7 +108,7 @@
       background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
       background-position: center top;
       color: var(--body);
-      font: 400 16px/1.7 var(--sans);
+      font: 400 15px/1.75 var(--sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
@@ -360,15 +313,6 @@
       border-color: var(--muted);
     }
 
-    .theme-btn .sun,
-    :root[data-theme="light"] .theme-btn .moon {
-      display: none;
-    }
-
-    :root[data-theme="light"] .theme-btn .sun {
-      display: block;
-    }
-
     .menu-btn {
       display: none;
     }
@@ -454,15 +398,6 @@
       padding: 60px 0 52px;
     }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: radial-gradient(55% 60% at 74% 42%, var(--accent-soft), transparent 72%);
-      pointer-events: none;
-    }
-
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
@@ -489,8 +424,8 @@
     }
 
     .hero h1 {
-      font: 700 clamp(3rem, 7vw, 4.6rem)/1 var(--display);
-      letter-spacing: -0.04em;
+      font: 500 clamp(2.6rem, 6.4vw, 4.2rem)/1.05 var(--display);
+      letter-spacing: -0.03em;
     }
 
     .hero .affil {
@@ -714,8 +649,8 @@
     }
 
     .sec-title {
-      font: 700 1.6rem/1.15 var(--display);
-      letter-spacing: -0.03em;
+      font: 600 1.5rem/1.2 var(--display);
+      letter-spacing: -0.02em;
       position: sticky;
       top: calc(var(--nav-h) + 24px);
       align-self: start;
@@ -1083,8 +1018,8 @@
 
     .work h3 {
       margin-top: 8px;
-      font: 700 1.45rem/1.2 var(--display);
-      letter-spacing: -0.03em;
+      font: 600 1.35rem/1.25 var(--display);
+      letter-spacing: -0.02em;
     }
 
     .work .ctx {
@@ -1524,15 +1459,6 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">
-          <svg class="ic sun" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-          </svg>
-          <svg class="ic moon" viewBox="0 0 24 24">
-            <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
-          </svg>
-        </button>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
           aria-controls="links">
           <svg class="ic" viewBox="0 0 24 24">
@@ -2072,15 +1998,6 @@
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
       $('#year').textContent = new Date().getFullYear();
-
-      /* Theme */
-      const root = document.documentElement;
-      $('#theme-btn').addEventListener('click', () => {
-        const current = root.dataset.theme || 'dark';
-        const next = current === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try { localStorage.setItem('theme', next); } catch (e) { }
-      });
 
       /* Header border, reading progress, mobile menu */
       const nav = $('#nav'), links = $('#links'), menuBtn = $('#menu-btn'), progress = $('#progress');
