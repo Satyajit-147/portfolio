@@ -17,8 +17,7 @@
     content="Robotic manipulation, control and teleoperation, and physical AI: reinforcement learning and VLA models for robot control.">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000000'/%3E%3Ctext x='32' y='44' font-family='Menlo,Consolas,monospace' font-size='36' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://api.web3forms.com" crossorigin>
 
@@ -432,65 +431,15 @@
       cursor: grabbing;
     }
 
-    .news-wide {
-      margin-top: 40px;
-    }
-
-    .news.news-wide ol {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .news.news-wide li {
-      grid-template-columns: 1fr;
-      align-content: start;
-      gap: 6px;
-      padding: 18px 20px 14px;
-      border-top: 0;
-      border-left: 1px solid var(--line);
-    }
-
-    .news.news-wide li:first-child {
-      border-left: 0;
-      padding-left: 0;
-    }
-
     @media (max-width: 960px) {
       .orb {
         max-width: 380px;
-      }
-
-      .news.news-wide ol {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .news.news-wide li:nth-child(odd) {
-        border-left: 0;
-        padding-left: 0;
-      }
-
-      .news.news-wide li:nth-child(n+3) {
-        border-top: 1px solid var(--line);
       }
     }
 
     @media (max-width: 640px) {
       .orb {
         max-width: 300px;
-      }
-
-      .news.news-wide ol {
-        grid-template-columns: 1fr;
-      }
-
-      .news.news-wide li {
-        border-left: 0;
-        padding-left: 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .news.news-wide li:first-child {
-        border-top: 0;
       }
     }
 
@@ -1629,36 +1578,6 @@
         </div>
 
         <div class="orb" aria-hidden="true"><canvas></canvas></div>
-      </div>
-      <div class="wrap">
-      <aside class="news news-wide" aria-labelledby="news-title">
-        <div class="news-head">
-          <h2 id="news-title"><span class="live" aria-hidden="true"></span>Latest</h2>
-          <a href="#projects">All projects →</a>
-        </div>
-        <ol>
-          <li>
-            <time datetime="2026-10">Oct 2026</time>
-            <p>Started an <a href="#qa-tester"><strong>RL-based QA tester for games</strong></a>: PPO with
-              curiosity and Go-Explore, finding injected defects in ViZDoom levels.</p>
-          </li>
-          <li>
-            <time datetime="2026-10">Oct 2026</time>
-            <p>Completed <a href="#td3"><strong>TD3 AutoNav</strong></a>, a reinforcement learning policy for
-              LiDAR-based navigation that transfers to unseen mazes without retraining.</p>
-          </li>
-          <li>
-            <time datetime="2026-07">Jul 2026</time>
-            <p>Finished my <a href="#vla"><strong>research internship at e-Yantra, IIT Bombay</strong></a>,
-              benchmarking ACT, SmolVLA, π0 and GR00T on bimanual SO-101 arms.</p>
-          </li>
-          <li>
-            <time datetime="2026-05">May 2026</time>
-            <p>Placed <a href="#holonomic"><strong>top 20 of 300+ teams</strong></a> in the e-Yantra Robotics
-              Competition with our autonomous holonomic robot.</p>
-          </li>
-        </ol>
-      </aside>
       </div>
     </section>
 
