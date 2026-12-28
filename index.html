@@ -1557,7 +1557,8 @@
             <p>
               This summer I was a <strong>research intern at the e-Yantra lab, IIT Bombay</strong>, training and
               benchmarking VLA policies on SO-101 bimanual arms. I also build Cartesian teleoperation software for the
-              <strong>MaRS rover team</strong>'s manipulator.
+              <strong>MaRS rover team</strong>'s manipulator. Most recently I trained a blind walking policy for the
+              <strong>Unitree G1 humanoid</strong> and tested it unchanged in two separate simulators.
             </p>
           </div>
 
@@ -1565,7 +1566,7 @@
             <a class="btn btn-primary" href="mailto:satyajitgr9@gmail.com">
               <svg class="ic"><use href="#i-mail" /></svg> Email
             </a>
-            <a class="btn" href="Satyajit_S_Resume.pdf?v=20261216" target="_blank" rel="noopener">
+            <a class="btn" href="Satyajit_S_Resume.pdf?v=20261228" target="_blank" rel="noopener">
               <svg class="ic"><use href="#i-file" /></svg> CV (PDF)
             </a>
             <a class="btn" href="https://github.com/Satyajit-147" target="_blank" rel="noopener">
@@ -1593,12 +1594,14 @@
             <li>Imitation learning</li>
             <li>Vision-language-action models</li>
             <li>Reinforcement learning</li>
+            <li>Legged locomotion</li>
+            <li>Sim-to-real transfer</li>
             <li>Physical AI</li>
           </ul>
           <p>
             I'm drawn to the space between perception and action: how a robot builds an understanding of a scene
             from vision and language, and turns it into reliable, dexterous movement. My work so far spans
-            data collection and policy training on real arms, learned navigation in simulation, and classical
+            data collection and policy training on real arms, learned navigation and humanoid locomotion in simulation, and classical
             kinematics and control.
           </p>
         </div>
@@ -1615,14 +1618,10 @@
               <h3>Research: RL-Based QA Tester for Games</h3>
               <span class="date">Oct&nbsp;2026&nbsp;–&nbsp;Present</span>
             </div>
-            <p class="org">Team research project · ViZDoom, PyTorch, PPO, Go-Explore</p>
+            <p class="org">Team research project, ongoing · ViZDoom, PyTorch, PPO</p>
             <ul>
-              <li>Built the environment end to end: a declarative map specification compiles to a playable UDMF Doom
-                level plus ground-truth JSON, driving a ViZDoom simulation in which six game-agnostic oracle
-                families detect injected defects.</li>
-              <li>Now training the RL tester: PPO with count-based curiosity and Go-Explore archive resets,
-                benchmarked against a task-reward-only baseline and scored on precision and recall against labelled
-                ground truth.</li>
+              <li>Building an RL agent that explores ViZDoom levels to find planted game bugs: generated test levels
+                and automatic bug checks are in place; training and evaluation of the agent are in progress.</li>
             </ul>
             <div class="work-links">
               <a href="https://github.com/Satyajit-147/VizDoom" target="_blank" rel="noopener">
@@ -1688,6 +1687,52 @@
       <div class="wrap section-grid">
         <h2 class="sec-title"><span class="sec-no">03</span>Projects</h2>
         <div class="works">
+
+          <article class="work reveal" id="humanoid">
+            <div>
+              <div class="media r-169">
+                <video class="autoplay" muted loop playsinline preload="none" width="720" height="406"
+                  poster="media/g1-walk.webp"
+                  aria-label="Unitree G1 humanoid walking and turning on flat ground in the deployment simulator while being pushed every 3 seconds, with a readout of the commanded and measured velocity">
+                  <source src="media/g1-walk.webm" type="video/webm">
+                  <source src="media/g1-walk.mp4" type="video/mp4">
+                </video>
+                <span class="media-tag"><span class="rec" aria-hidden="true"></span>MuJoCo deployment sim</span>
+                <span class="media-tag right">Pushed every 3 s</span>
+              </div>
+              <p class="media-note">The exported policy, unchanged, with sensor noise, 0 to 20 ms delay and low friction; the readout shows commanded vs measured velocity.</p>
+            </div>
+            <div>
+              <p class="work-meta">Reinforcement learning · Sim-to-sim transfer · 2026 <span class="badge">New</span></p>
+              <h3>Blind humanoid walking: Unitree G1</h3>
+              <p class="ctx">PPO · mjlab (MuJoCo Warp) · MuJoCo and PyBullet test simulators</p>
+              <p class="desc">
+                A walking policy for the 29-joint Unitree G1 that uses only what the real robot measures (IMU and joint
+                encoders), trained with PPO, an asymmetric actor-critic, a terrain curriculum and domain randomization.
+                Exported to ONNX and run <strong>unchanged in two separate simulators</strong> with sensor noise, delay
+                and low friction, it survives <strong>100% of 20 s runs</strong> on flat, rough and 10&deg; slopes and
+                recovers from 1.5 m/s pushes. An ablation shows what randomization buys: without it, turning error grows
+                4.5&times; under noise and delay; with it, 1.2&times;. Stairs are not solved yet: the policy is blind.
+              </p>
+              <ul class="tags">
+                <li>PPO</li>
+                <li>Asymmetric actor-critic</li>
+                <li>Domain randomization</li>
+                <li>MuJoCo</li>
+                <li>PyBullet</li>
+                <li>ONNX</li>
+                <li>Unitree G1</li>
+              </ul>
+              <div class="work-links">
+                <a href="https://github.com/Satyajit-147/g1-blind-walking" target="_blank" rel="noopener">
+                  <svg class="ic fill"><use href="#i-github" /></svg> Code and results
+                </a>
+                <a href="https://github.com/Satyajit-147/g1-blind-walking/releases/download/v1.0/g1_walk_deploy_sim.mp4" target="_blank" rel="noopener">
+                  <svg class="ic"><use href="#i-play" /></svg> Full video
+                </a>
+              </div>
+            </div>
+          </article>
 
           <article class="work reveal" id="vla">
             <div>
@@ -1935,7 +1980,7 @@
         <dl class="skills reveal">
           <div>
             <dt>Robotics frameworks</dt>
-            <dd><span>ROS 2</span><span>Nav2</span><span>MoveIt 2</span><span>Gazebo</span><span>RViz 2</span><span>MuJoCo</span><span>LeRobot</span></dd>
+            <dd><span>ROS 2</span><span>Nav2</span><span>MoveIt 2</span><span>Gazebo</span><span>RViz 2</span><span>MuJoCo</span><span>PyBullet</span><span>LeRobot</span></dd>
           </div>
           <div>
             <dt>Control &amp; perception</dt>
@@ -1943,7 +1988,7 @@
           </div>
           <div>
             <dt>Machine learning &amp; vision</dt>
-            <dd><span>PyTorch</span><span>TensorFlow</span><span>Stable-Baselines3</span><span>OpenCV</span><span>YOLO</span><span>scikit-learn</span></dd>
+            <dd><span>PyTorch</span><span>TensorFlow</span><span>Stable-Baselines3</span><span>RSL-RL</span><span>ONNX</span><span>OpenCV</span><span>YOLO</span><span>scikit-learn</span></dd>
           </div>
           <div>
             <dt>Languages</dt>
@@ -2022,7 +2067,7 @@
       <div class="foot-links">
         <a href="https://github.com/Satyajit-147" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/satyajit06/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="Satyajit_S_Resume.pdf?v=20261216" target="_blank" rel="noopener">CV</a>
+        <a href="Satyajit_S_Resume.pdf?v=20261228" target="_blank" rel="noopener">CV</a>
       </div>
     </div>
   </footer>
